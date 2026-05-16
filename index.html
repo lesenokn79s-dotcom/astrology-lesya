@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Астролог Леся — Колесо предсказаний</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Montserrat',sans-serif;
+background:
+linear-gradient(135deg,#f7efe8 0%,#efe2ff 50%,#f9f3ee 100%);
+min-height:100vh;
+color:#4d3b57;
+overflow-x:hidden;
+}
+
+.container{
+width:100%;
+max-width:430px;
+margin:0 auto;
+padding:20px;
+}
+
+.header{
+text-align:center;
+padding-top:30px;
+margin-bottom:35px;
+}
+
+.header h1{
+font-family:'Cormorant Garamond',serif;
+font-size:48px;
+font-weight:700;
+color:#7a4dd8;
+margin-bottom:10px;
+}
+
+.header h2{
+font-size:18px;
+font-weight:500;
+margin-bottom:12px;
+color:#6d5c74;
+}
+
+.slogan{
+font-size:15px;
+line-height:1.6;
+background:rgba(255,255,255,0.55);
+padding:14px;
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 4px 15px rgba(0,0,0,0.05);
+}
+
+.magic-box{
+background:rgba(255,255,255,0.65);
+border-radius:30px;
+padding:30px 22px;
+text-align:center;
+backdrop-filter:blur(10px);
+box-shadow:0 10px 30px rgba(122,77,216,0.12);
+border:1px solid rgba(255,255,255,0.5);
+position:relative;
+overflow:hidden;
+}
+
+.magic-box::before{
+content:"";
+position:absolute;
+width:200px;
+height:200px;
+background:rgba(183,130,255,0.15);
+border-radius:50%;
+top:-80px;
+right:-60px;
+}
+
+.magic-title{
+font-family:'Cormorant Garamond',serif;
+font-size:36px;
+margin-bottom:14px;
+color:#7a4dd8;
+position:relative;
+z-index:2;
+}
+
+.magic-text{
+font-size:15px;
+line-height:1.7;
+margin-bottom:28px;
+position:relative;
+z-index:2;
+}
+
+.prediction-btn{
+background:linear-gradient(135deg,#b26dff,#8e5bff);
+border:none;
+padding:18px 26px;
+border-radius:18px;
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 8px 20px rgba(142,91,255,0.3);
+position:relative;
+z-index:2;
+}
+
+.prediction-btn:hover{
+transform:translateY(-3px) scale(1.02);
+}
+
+.result{
+margin-top:28px;
+padding:22px;
+border-radius:20px;
+background:#fff8ff;
+font-size:16px;
+line-height:1.8;
+display:none;
+animation:fadeIn 0.5s ease;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+position:relative;
+z-index:2;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.buttons{
+margin-top:28px;
+display:flex;
+flex-direction:column;
+gap:14px;
+}
+
+.main-btn{
+display:block;
+text-decoration:none;
+background:#7a4dd8;
+color:white;
+padding:16px;
+border-radius:16px;
+font-weight:600;
+transition:0.3s;
+box-shadow:0 6px 18px rgba(122,77,216,0.2);
+}
+
+.main-btn:hover{
+background:#6b3fe0;
+transform:translateY(-2px);
+}
+
+.footer{
+text-align:center;
+margin-top:35px;
+padding-bottom:20px;
+font-size:14px;
+color:#7d6b85;
+line-height:1.7;
+}
+
+.stars{
+font-size:24px;
+margin-bottom:10px;
+}
+
+@media(max-width:480px){
+
+.header h1{
+font-size:42px;
+}
+
+.magic-title{
+font-size:30px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div class="stars">✨ 🌙 ✨</div>
+
+<h1>Астролог Леся</h1>
+
+<h2>@astrology_lesya</h2>
+
+<div class="slogan">
+Помогаю понять себя, раскрыть сильные стороны
+и найти свой путь через астрологию 💫
+</div>
+
+</div>
+
+<div class="magic-box">
+
+<h3 class="magic-title">Послание Вселенной</h3>
+
+<p class="magic-text">
+Нажми кнопку — и получи своё интуитивное предсказание на сегодня ✨
+</p>
+
+<button class="prediction-btn" onclick="showPrediction()">
+Получить предсказание
+</button>
+
+<div class="result" id="result"></div>
+
+<div class="buttons">
+
+<a href="https://vk.com/astrology_lesya" class="main-btn" target="_blank">
+Записаться к Лесе
+</a>
+
+</div>
+
+</div>
+
+<div class="footer">
+
+✨ Астролог Леся ✨<br>
+@astrology_lesya
+
+</div>
+
+</div>
+
+<script>
+
+const predictions = [
+
+"Сегодня Вселенная просит тебя перестать сомневаться в себе. Ты уже готова к новому этапу.",
+
+"Очень скоро придёт важный разговор или сообщение, которое многое изменит.",
+
+"Твоя энергия сейчас сильнее, чем тебе кажется. Не обесценивай себя.",
+
+"Финансовая возможность уже рядом — главное не испугаться нового.",
+
+"Сейчас особенно важно слушать интуицию, а не чужие советы.",
+
+"Ты находишься в точке внутреннего обновления. Старое постепенно уходит.",
+
+"Ближайшие дни могут принести неожиданную приятную встречу.",
+
+"Вселенная напоминает: ты не обязана быть идеальной, чтобы быть счастливой.",
+
+"Твоя энергия начинает притягивать новые возможности и нужных людей.",
+
+"Скоро придёт знак, который подтвердит, что ты движешься правильно."
+
+];
+
+function showPrediction(){
+
+const result = document.getElementById("result");
+
+const randomPrediction =
+predictions[Math.floor(Math.random() * predictions.length)];
+
+result.style.display = "block";
+
+result.innerHTML = "🔮 " + randomPrediction;
+
+}
+
+</script>
+
+</body>
+</html>
